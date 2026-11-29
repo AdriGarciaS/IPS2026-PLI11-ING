@@ -25,9 +25,9 @@ import javax.swing.SwingConstants;
 import javax.swing.border.AbstractBorder;
 import javax.swing.border.EmptyBorder;
 
-import com.ips2026.pl11.controller.email.EmailController;
 import com.ips2026.pl11.controller.seasonpass.SeasonPassController;
 import com.ips2026.pl11.model.seasonpass.SeasonDateUtils;
+import com.ips2026.pl11.service.email.EmailController;
 import com.ips2026.pl11.view.common.Branding;
 import com.ips2026.pl11.view.common.HeaderPanel;
 

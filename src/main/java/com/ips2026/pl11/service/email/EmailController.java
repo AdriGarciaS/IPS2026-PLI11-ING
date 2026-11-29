@@ -1,7 +1,7 @@
-package com.ips2026.pl11.controller.email;
+package com.ips2026.pl11.service.email;
 
 
-import static com.ips2026.pl11.controller.pdf.InvoiceGenerator.generateInvoicePdfBytes;
+import static com.ips2026.pl11.service.pdf.InvoiceGenerator.generateInvoicePdfBytes;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -178,7 +178,6 @@ public class EmailController {
     public void sendInvoiceByEmail(String recipient, String htmlContent, String fileName)
         throws MessagingException, IOException {
 
-        // Generate the PDF in memory
         byte[] pdfBytes = generateInvoicePdfBytes(htmlContent);
 
         Properties properties = new Properties();

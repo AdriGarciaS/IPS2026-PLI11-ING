@@ -1,7 +1,8 @@
 package com.ips2026.pl11.view.store;
 
-import static com.ips2026.pl11.controller.email.EmailController.generateTicketCode;
-import static com.ips2026.pl11.controller.pdf.InvoiceGenerator.buildInvoiceHtml;
+import static com.ips2026.pl11.service.email.EmailController.generateTicketCode;
+import static com.ips2026.pl11.service.pdf.InvoiceGenerator.buildInvoiceHtml;
+import static com.ips2026.pl11.service.pdf.InvoiceGenerator.generateInvoiceWithName;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -42,10 +43,7 @@ import javax.swing.border.MatteBorder;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
-import com.ips2026.pl11.controller.email.EmailController;
 import com.ips2026.pl11.controller.employee.EmployeeController;
-import com.ips2026.pl11.controller.pdf.InvoiceGenerator.InvoiceData;
-import com.ips2026.pl11.controller.pdf.InvoiceGenerator.InvoiceLine;
 import com.ips2026.pl11.controller.store.StoreSalesController;
 import com.ips2026.pl11.data.employee.EmployeeDAO;
 import com.ips2026.pl11.model.employee.Employee;
@@ -53,6 +51,9 @@ import com.ips2026.pl11.model.store.Cart;
 import com.ips2026.pl11.model.store.CartLine;
 import com.ips2026.pl11.model.store.Merchandise;
 import com.ips2026.pl11.model.store.SaleReceipt;
+import com.ips2026.pl11.service.email.EmailController;
+import com.ips2026.pl11.service.pdf.InvoiceGenerator.InvoiceData;
+import com.ips2026.pl11.service.pdf.InvoiceGenerator.InvoiceLine;
 import com.ips2026.pl11.view.common.Branding;
 import com.ips2026.pl11.view.common.HeaderPanel;
 import com.ips2026.pl11.view.common.MoneyFormat;
@@ -692,6 +693,7 @@ public class StoreSalesWindow extends JDialog {
             }
             sendReceipt(receipt);
             sendInvoice(controller.getCart(), customerDetails);
+            
         }
         
         try {
@@ -725,6 +727,8 @@ public class StoreSalesWindow extends JDialog {
 
             String html = buildInvoiceHtml(data);
             String fileName = "invoice_" + data.code() + ".pdf";
+            
+            generateInvoiceWithName("invoices_log", html, fileName);
 
             emailController.sendInvoiceByEmail(data.customerEmail(), html, fileName);
             JOptionPane.showMessageDialog(this, "Invoice sent to " + data.customerEmail(), "Invoice sent",

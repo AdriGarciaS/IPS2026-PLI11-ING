@@ -883,5 +883,9 @@ INSERT INTO SYSTEM_LOG (session_id, logged_at, action, description) VALUES
         'Failed login for ''pepe'': unknown username'),
     (4, datetime('now', 'localtime', 'start of day', '-1 days', '+11 hours', '+1 minutes'), 'LOGIN',
         'Logged in as Shareholder'),
-    (4, datetime('now', 'localtime', 'start of day', '-1 days', '+11 hours', '+3 minutes'), 'QUERY',
+    (5, datetime('now', 'localtime', 'start of day', '-1 days', '+11 hours', '+3 minutes'), 'QUERY',
         'Viewed shares wallet');
+        
+INSERT INTO INJURY (id, player_id, match_id, training_id, description, injury_date, is_healed, doctor_id, injury_time, evolution_notes) VALUES
+	(1, 1, -1, 32, "Sprained ankle during training", "2026-12-30", 0, 10, "10:00", ""),
+	(2, 16, -1, 32, "Hit his head with the goal post", "2026-12-30", 0, 10, "10:00", "");

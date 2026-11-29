@@ -1,7 +1,8 @@
 package com.ips2026.pl11.view.ticket;
 
-import static com.ips2026.pl11.controller.email.EmailController.generateTicketCode;
-import static com.ips2026.pl11.controller.pdf.InvoiceGenerator.buildInvoiceHtml;
+import static com.ips2026.pl11.service.email.EmailController.generateTicketCode;
+import static com.ips2026.pl11.service.pdf.InvoiceGenerator.buildInvoiceHtml;
+import static com.ips2026.pl11.service.pdf.InvoiceGenerator.generateInvoiceWithName;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -36,10 +37,7 @@ import javax.swing.SpinnerNumberModel;
 import javax.swing.border.AbstractBorder;
 import javax.swing.border.EmptyBorder;
 
-import com.ips2026.pl11.controller.email.EmailController;
 import com.ips2026.pl11.controller.employee.EmployeeController;
-import com.ips2026.pl11.controller.pdf.InvoiceGenerator.InvoiceData;
-import com.ips2026.pl11.controller.pdf.InvoiceGenerator.InvoiceLine;
 import com.ips2026.pl11.controller.ticket.MatchTicketController;
 import com.ips2026.pl11.controller.ticket.SpecialMatchTicketController;
 import com.ips2026.pl11.data.employee.EmployeeDAO;
@@ -48,6 +46,9 @@ import com.ips2026.pl11.data.ticket.MatchDAO;
 import com.ips2026.pl11.model.employee.Employee;
 import com.ips2026.pl11.model.ticket.HomeMatch;
 import com.ips2026.pl11.model.ticket.SeatStatus;
+import com.ips2026.pl11.service.email.EmailController;
+import com.ips2026.pl11.service.pdf.InvoiceGenerator.InvoiceData;
+import com.ips2026.pl11.service.pdf.InvoiceGenerator.InvoiceLine;
 import com.ips2026.pl11.view.common.Branding;
 
 import jakarta.mail.MessagingException;
@@ -363,8 +364,12 @@ public class SellMatchTicketDialog extends JDialog {
 
             String html = buildInvoiceHtml(data);
             String fileName = "invoice_" + data.code() + ".pdf";
+            
 
+            generateInvoiceWithName("invoices_log", html, fileName);
             emailController.sendInvoiceByEmail(data.customerEmail(), html, fileName);
+
+            
             JOptionPane.showMessageDialog(this, "Invoice sent to " + data.customerEmail(), "Invoice sent",
                 JOptionPane.INFORMATION_MESSAGE);
 

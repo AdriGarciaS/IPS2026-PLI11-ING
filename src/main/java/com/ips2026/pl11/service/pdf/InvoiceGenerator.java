@@ -1,4 +1,4 @@
-package com.ips2026.pl11.controller.pdf;
+package com.ips2026.pl11.service.pdf;
 
 import java.io.ByteArrayOutputStream;
 import java.io.FileOutputStream;
@@ -15,7 +15,6 @@ import java.util.Locale;
 import com.openhtmltopdf.pdfboxout.PdfRendererBuilder;
 
 public class InvoiceGenerator {
-
 
     public record InvoiceLine(int amount, String product, BigDecimal price) {
     }
@@ -38,6 +37,11 @@ public class InvoiceGenerator {
     public static void generateTicketInvoicePdf(String filePath, String htmlContent) throws IOException {
         generateInvoicePdf(filePath, htmlContent);
     }
+    
+    public static void generateInvoiceWithName(String filePath, String htmlContent, String name) throws IOException {
+        String fileName = filePath + "/" + name;
+        generateInvoicePdf(fileName, htmlContent);
+    }
 
     public static byte[] generateInvoicePdfBytes(String htmlContent) throws IOException {
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
@@ -51,7 +55,7 @@ public class InvoiceGenerator {
             builder.withHtmlContent(htmlContent, null);
             builder.toStream(os);
             builder.run();
-            
+
         } catch (IOException e) {
             throw e;
         } catch (Exception e) {
@@ -65,9 +69,9 @@ public class InvoiceGenerator {
         for (InvoiceLine l : d.lines()) {
             String rowClass = "";
             if (i++ % 2 == 1) {
-                rowClass = " class=\"alt\"" ;
+                rowClass = " class=\"alt\"";
             }
-            
+
             rows.append("<tr").append(rowClass).append("><td>").append(l.amount()).append("</td><td>")
                 .append(esc(l.product()).replace("\n", "<br/>")).append("</td><td class=\"right\">")
                 .append(money(l.price())).append("</td></tr>\n");

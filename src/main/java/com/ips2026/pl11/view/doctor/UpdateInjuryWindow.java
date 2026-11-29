@@ -124,7 +124,7 @@ public class UpdateInjuryWindow extends JDialog {
      */
     public UpdateInjuryWindow(JFrame parent, int doctorId) {
         this.doctorId = doctorId;
-
+        
         setTitle("Football Club Management");
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setMinimumSize(new Dimension(550, 480));

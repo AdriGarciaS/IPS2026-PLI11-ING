@@ -25,13 +25,18 @@ public class DoctorMenuWindow extends RoleMenuWindow {
     private MenuCardButton btnOption3;
     private MenuCardButton btnOption13;
 
-    private NSEWorkScheduleWindow nseWorkScheduleWindow = new NSEWorkScheduleWindow(this);
-    private RegisterInjuryWindow registerInjuryWindow = new RegisterInjuryWindow(this, doctorId);
-    private UpdateInjuryWindow updateInjuryWindow = new UpdateInjuryWindow(this, doctorId);
+    private NSEWorkScheduleWindow nseWorkScheduleWindow;
+    private RegisterInjuryWindow registerInjuryWindow;
+    private UpdateInjuryWindow updateInjuryWindow;
     
     public DoctorMenuWindow(int doctorId) {
         super("Doctor main menu — choose an option to start");
         this.doctorId = doctorId;
+        
+        this.registerInjuryWindow =  new RegisterInjuryWindow(this, doctorId);
+        this.updateInjuryWindow = new UpdateInjuryWindow(this, doctorId);
+        this.nseWorkScheduleWindow = new NSEWorkScheduleWindow(this);
+        
         setCards(new GridLayout(2, 2, 18, 18), getBtnOption1(), getBtnOption2(), getBtnOption3(), getBtnOption13());
         Branding.setInitialSize(this, 640, 480, null);
     }

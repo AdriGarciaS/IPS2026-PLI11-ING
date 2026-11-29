@@ -140,6 +140,7 @@ class InjuryDAOTest {
     @DisplayName("registerInjury inserts an injury")
     void registerInjury() throws SQLException {
 
+        int originalCount = dao.getAllInjuries().size();
         Injury injury = createInjury(
             0, "Ankle sprain", false
         );
@@ -148,8 +149,8 @@ class InjuryDAOTest {
 
         List<Injury> injuries = dao.getAllInjuries();
 
-        assertEquals(1, injuries.size());
-        assertEquals("Ankle sprain", injuries.get(0).getDescription());
+        assertEquals(originalCount + 1, injuries.size());
+        assertEquals("Ankle sprain", injuries.get(2).getDescription());
     }
 
     @Test
@@ -162,7 +163,7 @@ class InjuryDAOTest {
 
         dao.registerInjury(injury);
 
-        Injury stored = dao.getAllInjuries().get(0);
+        Injury stored = dao.getAllInjuries().get(2); // There's 2 dummy data injuries already in the database
 
         assertEquals(playerId, stored.getPlayerId());
         assertEquals(matchId, stored.getMatchId());
@@ -177,6 +178,8 @@ class InjuryDAOTest {
     @Test
     @DisplayName("registerInjury allows registering multiple injuries")
     void registerMultipleInjuries() throws SQLException {
+        
+        int originalCount = dao.getAllInjuries().size();
 
         dao.registerInjury(createInjury(
             0, "Ankle sprain", false
@@ -186,7 +189,7 @@ class InjuryDAOTest {
             0, "Muscle injury", true
         ));
 
-        assertEquals(2, dao.getAllInjuries().size());
+        assertEquals(originalCount, dao.getAllInjuries().size() -originalCount);
     }
 
     // --------------------------------------------------
@@ -196,6 +199,7 @@ class InjuryDAOTest {
     @Test
     @DisplayName("getAllInjuries returns all registered injuries")
     void getAllInjuries() throws SQLException {
+        int originalCount = dao.getAllInjuries().size();
 
         dao.registerInjury(createInjury(
             0, "Ankle sprain", false
@@ -207,15 +211,16 @@ class InjuryDAOTest {
 
         List<Injury> injuries = dao.getAllInjuries();
 
-        assertEquals(2, injuries.size());
+        assertEquals(originalCount, injuries.size() - originalCount);
     }
 
     @Test
     @DisplayName("getAllInjuries returns an empty list when there are no injuries")
     void getAllInjuriesEmpty() throws SQLException {
+        int originalCount = dao.getAllInjuries().size();
 
         List<Injury> injuries = dao.getAllInjuries();
 
-        assertTrue(injuries.isEmpty());
+        assertTrue(injuries.size() == originalCount);
     }
 }

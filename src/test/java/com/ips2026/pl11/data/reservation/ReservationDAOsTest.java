@@ -66,11 +66,11 @@ class ReservationDAOsTest {
         TestDatabase.execute("INSERT INTO TEAM (id, name, category, gender, first_coach_id, second_coach_id, created_at) VALUES "
                 + "(1, 'First Team', 'FIRST_TEAM', 'MALE', 101, 102, '2026-10-01 10:00:00'), "
                 + "(2, 'Juvenil A', 'JUVENIL', 'MALE', 101, 102, '2026-10-01 10:00:00')");
-        TestDatabase.execute("INSERT INTO trainings (team_id, training_date, start_time, end_time, facility_id) VALUES "
-                + "(2, '2026-10-06', '18:00', '20:00', 2), "
-                + "(1, '2026-10-06', '10:00', '12:00', 2), "
-                + "(1, '2026-10-07', '10:00', '12:00', 2), "   // another day
-                + "(1, '2026-10-06', '09:00', '10:30', 4)");   // another facility
+        TestDatabase.execute("INSERT INTO trainings (team_id, training_date, start_time, end_time, facility_id, coach_id) VALUES "
+                + "(2, '2026-10-06', '18:00', '20:00', 2, 4), "
+                + "(1, '2026-10-06', '10:00', '12:00', 2, 4), "
+                + "(1, '2026-10-07', '10:00', '12:00', 2, 4), "   // another day
+                + "(1, '2026-10-06', '09:00', '10:30', 4, 4)");   // another facility
         TestDatabase.execute("INSERT INTO matches (team_id, match_date, start_time, end_time, rival, is_home, facility_id) VALUES "
                 + "(1, '2026-10-06', '13:00', '15:00', 'Real Madrid', 1, 2), "
                 + "(2, '2026-10-06', '16:00', '17:30', 'Sevilla FC', 0, NULL)");  // away: does not use our facility

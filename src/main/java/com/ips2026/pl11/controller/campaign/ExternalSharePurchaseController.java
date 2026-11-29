@@ -8,7 +8,6 @@ import java.util.Optional;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
-import com.ips2026.pl11.controller.PasswordEncrypting;
 import com.ips2026.pl11.controller.log.SystemLog;
 import com.ips2026.pl11.data.campaign.CampaignDAO;
 import com.ips2026.pl11.data.campaign.CampaignPurchaseDAO;
@@ -19,6 +18,7 @@ import com.ips2026.pl11.model.campaign.CampaignPurchaseLimit;
 import com.ips2026.pl11.model.campaign.ShareholderRegistration;
 import com.ips2026.pl11.model.log.LogAction;
 import com.ips2026.pl11.model.reservation.CardValidator;
+import com.ips2026.pl11.service.login.PasswordEncrypting;
 
 /**
  * US 35828: an external user (not a shareholder yet) views the active

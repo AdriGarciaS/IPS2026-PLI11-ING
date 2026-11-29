@@ -24,11 +24,6 @@ public class InjuryController {
             + injury.getInjuryDate() + ": " + injury.getDescription());
     }
     
-    public void updateInjury(Injury injury) throws SQLException {
-        injuryDAO.updateInjury(injury);
-        SystemLog.record(LogAction.UPDATE, "Updated injury #" + injury.getId() + " of player #" + injury.getPlayerId());
-    }
-    
     public void loadInjuries() throws SQLException {
         injuries = injuryDAO.getAllInjuries();
         SystemLog.record(LogAction.QUERY, "Viewed injuries (" + injuries.size() + ")");

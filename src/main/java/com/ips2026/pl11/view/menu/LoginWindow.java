@@ -24,7 +24,6 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.border.MatteBorder;
 import javax.swing.border.TitledBorder;
 
-import com.ips2026.pl11.controller.PasswordEncrypting;
 import com.ips2026.pl11.controller.campaign.ExternalSharePurchaseController;
 import com.ips2026.pl11.controller.employee.EmployeeController;
 import com.ips2026.pl11.controller.log.SystemLog;
@@ -38,6 +37,7 @@ import com.ips2026.pl11.model.employee.Employee;
 import com.ips2026.pl11.model.log.LogAction;
 import com.ips2026.pl11.model.log.UserType;
 import com.ips2026.pl11.model.shareholder.Shareholder;
+import com.ips2026.pl11.service.login.PasswordEncrypting;
 import com.ips2026.pl11.view.campaign.ExternalBuySharesDialog;
 import com.ips2026.pl11.view.common.Branding;
 import com.ips2026.pl11.view.common.HeaderPanel;

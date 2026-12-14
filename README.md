@@ -88,465 +88,116 @@ El proyecto está diseñado bajo un estricto patrón **MVC (Modelo-Vista-Control
 
 ```text
 Directory structure:
-└── adrigarcias-ips2026-pli11-ing/
-    ├── README.md
-    ├── pom.xml
-    ├── documentation/
-    │   ├── Project_Description.docx
-    │   └── ~$S_PLANTILLA.docx
-    └── src/
-        ├── main/
-        │   ├── java/
-        │   │   └── com/
-        │   │       └── ips2026/
-        │   │           └── pl11/
-        │   │               ├── App.java
-        │   │               ├── controller/
-        │   │               │   ├── campaign/
-        │   │               │   │   ├── BuyCampaignSharesController.java
-        │   │               │   │   ├── CampaignController.java
-        │   │               │   │   └── ExternalSharePurchaseController.java
-        │   │               │   ├── employee/
-        │   │               │   │   └── EmployeeController.java
-        │   │               │   ├── gardening/
-        │   │               │   │   └── GardeningSessionController.java
-        │   │               │   ├── history/
-        │   │               │   │   └── SalesHistoryController.java
-        │   │               │   ├── injury/
-        │   │               │   │   └── InjuryController.java
-        │   │               │   ├── interview/
-        │   │               │   │   ├── BookInterviewController.java
-        │   │               │   │   └── InterviewController.java
-        │   │               │   ├── log/
-        │   │               │   │   ├── SystemLog.java
-        │   │               │   │   └── SystemLogController.java
-        │   │               │   ├── market/
-        │   │               │   │   ├── SellSharesController.java
-        │   │               │   │   └── ShareMarketController.java
-        │   │               │   ├── matches/
-        │   │               │   │   └── ScheduleMatchController.java
-        │   │               │   ├── news/
-        │   │               │   │   └── NewsController.java
-        │   │               │   ├── reservation/
-        │   │               │   │   └── FacilityReservationController.java
-        │   │               │   ├── schedule/
-        │   │               │   │   ├── DayScheduleController.java
-        │   │               │   │   └── WorkScheduleController.java
-        │   │               │   ├── seasonpass/
-        │   │               │   │   └── SeasonPassController.java
-        │   │               │   ├── shareholder/
-        │   │               │   │   ├── ShareholderPortalController.java
-        │   │               │   │   └── SharesWalletController.java
-        │   │               │   ├── slots/
-        │   │               │   │   └── InterviewSlotsController.java
-        │   │               │   ├── store/
-        │   │               │   │   └── StoreSalesController.java
-        │   │               │   ├── team/
-        │   │               │   │   ├── TeamController.java
-        │   │               │   │   └── TeamCreationController.java
-        │   │               │   ├── ticket/
-        │   │               │   │   ├── MatchTicketController.java
-        │   │               │   │   └── SpecialMatchTicketController.java
-        │   │               │   └── training/
-        │   │               │       └── TrainingSessionController.java
-        │   │               ├── data/
-        │   │               │   ├── ConexionBD.java
-        │   │               │   ├── campaign/
-        │   │               │   │   ├── CampaignDAO.java
-        │   │               │   │   └── CampaignPurchaseDAO.java
-        │   │               │   ├── employee/
-        │   │               │   │   └── EmployeeDAO.java
-        │   │               │   ├── financialreports/
-        │   │               │   │   └── FinancialReportDAO.java
-        │   │               │   ├── gardening/
-        │   │               │   │   ├── GardeningSessionDAO.java
-        │   │               │   │   └── GardeningSessionEmployeeDAO.java
-        │   │               │   ├── history/
-        │   │               │   │   └── IncomeDAO.java
-        │   │               │   ├── injury/
-        │   │               │   │   └── InjuryDAO.java
-        │   │               │   ├── interview/
-        │   │               │   │   ├── InterviewBookingDAO.java
-        │   │               │   │   └── InterviewDAO.java
-        │   │               │   ├── log/
-        │   │               │   │   └── SystemLogDAO.java
-        │   │               │   ├── market/
-        │   │               │   │   ├── ListingDAO.java
-        │   │               │   │   └── MarketDAO.java
-        │   │               │   ├── matches/
-        │   │               │   │   └── MatchPriceDAO.java
-        │   │               │   ├── news/
-        │   │               │   │   └── NewsDAO.java
-        │   │               │   ├── reservation/
-        │   │               │   │   ├── FacilityDAO.java
-        │   │               │   │   ├── ReservationDAO.java
-        │   │               │   │   └── TeamUseDAO.java
-        │   │               │   ├── schedule/
-        │   │               │   │   ├── DayScheduleDAO.java
-        │   │               │   │   └── WorkScheduleDAO.java
-        │   │               │   ├── seasonpass/
-        │   │               │   │   └── SeasonPassDAO.java
-        │   │               │   ├── shareholder/
-        │   │               │   │   ├── MarketPriceDAO.java
-        │   │               │   │   ├── ShareholderDAO.java
-        │   │               │   │   └── ShareHoldingDAO.java
-        │   │               │   ├── slots/
-        │   │               │   │   └── InterviewSlotDAO.java
-        │   │               │   ├── store/
-        │   │               │   │   ├── MerchandiseDAO.java
-        │   │               │   │   └── MerchandiseSaleDAO.java
-        │   │               │   ├── team/
-        │   │               │   │   ├── SportsEmployeeDAO.java
-        │   │               │   │   └── TeamDAO.java
-        │   │               │   ├── ticket/
-        │   │               │   │   ├── MatchDAO.java
-        │   │               │   │   └── MatchTicketDAO.java
-        │   │               │   └── training/
-        │   │               │       └── TrainingSessionDAO.java
-        │   │               ├── model/
-        │   │               │   ├── campaign/
-        │   │               │   │   ├── Campaign.java
-        │   │               │   │   ├── CampaignPurchase.java
-        │   │               │   │   ├── CampaignPurchaseLimit.java
-        │   │               │   │   ├── CampaignStatus.java
-        │   │               │   │   └── ShareholderRegistration.java
-        │   │               │   ├── employee/
-        │   │               │   │   └── Employee.java
-        │   │               │   ├── gardening/
-        │   │               │   │   └── GardeningSession.java
-        │   │               │   ├── history/
-        │   │               │   │   ├── Income.java
-        │   │               │   │   ├── IncomeType.java
-        │   │               │   │   ├── SaleLine.java
-        │   │               │   │   └── SalesHistory.java
-        │   │               │   ├── injury/
-        │   │               │   │   └── Injury.java
-        │   │               │   ├── interview/
-        │   │               │   │   └── AvailableSlotRecord.java
-        │   │               │   ├── log/
-        │   │               │   │   ├── LogAction.java
-        │   │               │   │   ├── LogFilter.java
-        │   │               │   │   ├── LogRecord.java
-        │   │               │   │   ├── UserSession.java
-        │   │               │   │   └── UserType.java
-        │   │               │   ├── market/
-        │   │               │   │   ├── CartItem.java
-        │   │               │   │   ├── MarketFilter.java
-        │   │               │   │   ├── MarketPurchase.java
-        │   │               │   │   ├── OwnedShare.java
-        │   │               │   │   ├── SaleType.java
-        │   │               │   │   ├── ShareCart.java
-        │   │               │   │   └── ShareListing.java
-        │   │               │   ├── matches/
-        │   │               │   │   ├── Match.java
-        │   │               │   │   └── MatchCSV.java
-        │   │               │   ├── news/
-        │   │               │   │   └── NewsArticle.java
-        │   │               │   ├── reservation/
-        │   │               │   │   ├── CardValidator.java
-        │   │               │   │   ├── DayAvailability.java
-        │   │               │   │   ├── Facility.java
-        │   │               │   │   ├── Reservation.java
-        │   │               │   │   ├── ReservationRules.java
-        │   │               │   │   ├── TeamUse.java
-        │   │               │   │   └── TimeSlot.java
-        │   │               │   ├── schedule/
-        │   │               │   │   ├── DaySchedule.java
-        │   │               │   │   ├── WeeklyShift.java
-        │   │               │   │   └── WorkSchedule.java
-        │   │               │   ├── seasonpass/
-        │   │               │   │   ├── SeasonDateUtils.java
-        │   │               │   │   └── SeasonPass.java
-        │   │               │   ├── shareholder/
-        │   │               │   │   ├── MarketPrice.java
-        │   │               │   │   ├── MarketPriceGenerator.java
-        │   │               │   │   ├── Shareholder.java
-        │   │               │   │   ├── ShareHolding.java
-        │   │               │   │   └── SharesWallet.java
-        │   │               │   ├── slots/
-        │   │               │   │   ├── InterviewSlotRecord.java
-        │   │               │   │   └── TeamActivityRecord.java
-        │   │               │   ├── store/
-        │   │               │   │   ├── Cart.java
-        │   │               │   │   ├── CartLine.java
-        │   │               │   │   ├── Merchandise.java
-        │   │               │   │   └── SaleReceipt.java
-        │   │               │   ├── team/
-        │   │               │   │   ├── NewTeam.java
-        │   │               │   │   ├── SportsEmployee.java
-        │   │               │   │   ├── StaffAssignment.java
-        │   │               │   │   ├── TeamCategory.java
-        │   │               │   │   ├── TeamGender.java
-        │   │               │   │   └── TeamRules.java
-        │   │               │   ├── ticket/
-        │   │               │   │   ├── HomeMatch.java
-        │   │               │   │   ├── MatchTicket.java
-        │   │               │   │   └── SeatStatus.java
-        │   │               │   └── training/
-        │   │               │       └── TrainingSession.java
-        │   │               ├── service/
-        │   │               │   ├── email/
-        │   │               │   │   └── EmailController.java
-        │   │               │   ├── login/
-        │   │               │   │   └── PasswordEncrypting.java
-        │   │               │   ├── matches/
-        │   │               │   │   └── ScheduleImportMatch.java
-        │   │               │   └── pdf/
-        │   │               │       └── InvoiceGenerator.java
-        │   │               └── view/
-        │   │                   ├── campaign/
-        │   │                   │   ├── BuyCampaignSharesDialog.java
-        │   │                   │   ├── CampaignPhasesDialog.java
-        │   │                   │   ├── CampaignPurchaseCompletedDialog.java
-        │   │                   │   ├── CampaignsDialog.java
-        │   │                   │   ├── CreateCampaignDialog.java
-        │   │                   │   ├── ExternalBuySharesDialog.java
-        │   │                   │   ├── PhaseStepper.java
-        │   │                   │   └── RegisterShareholderDialog.java
-        │   │                   ├── common/
-        │   │                   │   ├── Branding.java
-        │   │                   │   ├── HeaderPanel.java
-        │   │                   │   └── MoneyFormat.java
-        │   │                   ├── doctor/
-        │   │                   │   ├── RegisterInjuryWindow.java
-        │   │                   │   └── UpdateInjuryWindow.java
-        │   │                   ├── employee/
-        │   │                   │   ├── AddEmployeeView.java
-        │   │                   │   ├── DeleteEmployeeView.java
-        │   │                   │   ├── EmployeeMenuDialog.java
-        │   │                   │   └── ModifyEmployeeView.java
-        │   │                   ├── financialreports/
-        │   │                   │   ├── FinancialReportsMenu.java
-        │   │                   │   ├── IncomesBarChartView.java
-        │   │                   │   ├── IncomesGlossaryView.java
-        │   │                   │   └── IncomesVsOutcomesView.java
-        │   │                   ├── gardening/
-        │   │                   │   ├── gardener/
-        │   │                   │   │   └── ViewGardeningSessions.java
-        │   │                   │   └── manager/
-        │   │                   │       └── GardeningScheduleWindow.java
-        │   │                   ├── history/
-        │   │                   │   ├── IncomeTableModel.java
-        │   │                   │   ├── SaleDetailsDialog.java
-        │   │                   │   ├── SaleLinesTableModel.java
-        │   │                   │   └── SalesHistoryDialog.java
-        │   │                   ├── interview/
-        │   │                   │   ├── BookInterviewDialog.java
-        │   │                   │   └── InterviewHubDialog.java
-        │   │                   ├── log/
-        │   │                   │   ├── LogRecordsTableModel.java
-        │   │                   │   └── SystemLogDialog.java
-        │   │                   ├── market/
-        │   │                   │   ├── CheckoutDialog.java
-        │   │                   │   ├── ChooseSharesDialog.java
-        │   │                   │   ├── ListingsTableModel.java
-        │   │                   │   ├── SellSharesDialog.java
-        │   │                   │   ├── ShareCartTableModel.java
-        │   │                   │   └── ShareMarketDialog.java
-        │   │                   ├── matches/
-        │   │                   │   ├── ImportMatchesCSV.java
-        │   │                   │   └── ScheduleMatchDialog.java
-        │   │                   ├── menu/
-        │   │                   │   ├── LoginWindow.java
-        │   │                   │   ├── MainWindow.java
-        │   │                   │   ├── MenuCardButton.java
-        │   │                   │   ├── RoleMenuWindow.java
-        │   │                   │   └── mainmenus/
-        │   │                   │       ├── CoachMenuWindow.java
-        │   │                   │       ├── DirectorOfCommsMenuWindow.java
-        │   │                   │       ├── DoctorMenuWindow.java
-        │   │                   │       ├── FacilityManagerMenuWindow.java
-        │   │                   │       ├── GardenerMenuWindow.java
-        │   │                   │       ├── GeneralManagerMenuWindow.java
-        │   │                   │       ├── PlayerMenuWindow.java
-        │   │                   │       ├── PressOfficerMenuWindow.java
-        │   │                   │       ├── ShareholderMenuWindow.java
-        │   │                   │       ├── SocialNetworksMenuWindow.java
-        │   │                   │       ├── StoreEmployeeMenuWindow.java
-        │   │                   │       └── TicketSellerMenuWindow.java
-        │   │                   ├── news/
-        │   │                   │   ├── NewsCreationDialog.java
-        │   │                   │   ├── NewsFeedWindow.java
-        │   │                   │   └── NewsMenuDialog.java
-        │   │                   ├── reservation/
-        │   │                   │   ├── AvailabilityBar.java
-        │   │                   │   ├── FacilityReservationWindow.java
-        │   │                   │   └── FreePeriodsTableModel.java
-        │   │                   ├── sale/
-        │   │                   │   └── SalesMenuDialog.java
-        │   │                   ├── schedule/
-        │   │                   │   ├── DayScheduleWindow.java
-        │   │                   │   ├── GMWorkScheduleWindow.java
-        │   │                   │   └── NSEWorkScheduleWindow.java
-        │   │                   ├── seasonpass/
-        │   │                   │   └── PurchaseSeasonPassDialog.java
-        │   │                   ├── shareholder/
-        │   │                   │   ├── HoldingsTableModel.java
-        │   │                   │   ├── ShareIdsDialog.java
-        │   │                   │   └── SharesWalletDialog.java
-        │   │                   ├── slots/
-        │   │                   │   └── CreateInterviewSlotDialog.java
-        │   │                   ├── store/
-        │   │                   │   ├── CartTableModel.java
-        │   │                   │   ├── CatalogTableModel.java
-        │   │                   │   └── StoreSalesWindow.java
-        │   │                   ├── team/
-        │   │                   │   ├── PlayersTableModel.java
-        │   │                   │   ├── StaffTableModel.java
-        │   │                   │   └── TeamCreationWindow.java
-        │   │                   ├── ticket/
-        │   │                   │   ├── SeatCell.java
-        │   │                   │   ├── SelectMatchDialog.java
-        │   │                   │   ├── SellMatchTicketDialog.java
-        │   │                   │   └── StandBoardPanel.java
-        │   │                   └── training/
-        │   │                       └── TrainingSessionWindow.java
-        │   └── resources/
-        │       └── db/
-        │           ├── config.properties
-        │           └── schema.sql
-        └── test/
-            ├── java/
-            │   └── com/
-            │       └── ips2026/
-            │           └── pl11/
-            │               ├── AppTest.java
-            │               ├── controller/
-            │               │   ├── campaign/
-            │               │   │   ├── BuyCampaignSharesControllerTest.java
-            │               │   │   ├── CampaignControllerTest.java
-            │               │   │   └── ExternalSharePurchaseControllerTest.java
-            │               │   ├── employee/
-            │               │   │   └── EmployeeControllerTest.java
-            │               │   ├── history/
-            │               │   │   └── SalesHistoryControllerTest.java
-            │               │   ├── interview/
-            │               │   │   ├── BookInterviewControllerTest.java
-            │               │   │   └── InterviewControllerTest.java
-            │               │   ├── log/
-            │               │   │   ├── SystemLogControllerTest.java
-            │               │   │   └── SystemLogTest.java
-            │               │   ├── market/
-            │               │   │   ├── SellSharesControllerTest.java
-            │               │   │   └── ShareMarketControllerTest.java
-            │               │   ├── matches/
-            │               │   │   └── ScheduleMatchControllerTest.java
-            │               │   ├── news/
-            │               │   │   └── NewsControllerTest.java
-            │               │   ├── reservation/
-            │               │   │   └── FacilityReservationControllerTest.java
-            │               │   ├── seasonpass/
-            │               │   │   └── SeasonPassControllerTest.java
-            │               │   ├── shareholder/
-            │               │   │   ├── ShareholderPortalControllerTest.java
-            │               │   │   └── SharesWalletControllerTest.java
-            │               │   ├── slots/
-            │               │   │   └── InterviewSlotsControllerTest.java
-            │               │   ├── store/
-            │               │   │   └── StoreSalesControllerTest.java
-            │               │   ├── team/
-            │               │   │   └── TeamCreationControllerTest.java
-            │               │   └── ticket/
-            │               │       ├── MatchTicketControllerTest.java
-            │               │       └── SpecialMatchTicketControllerTest.java
-            │               ├── data/
-            │               │   ├── TestDatabase.java
-            │               │   ├── campaign/
-            │               │   │   ├── CampaignDAOTest.java
-            │               │   │   └── CampaignPurchaseDAOTest.java
-            │               │   ├── employee/
-            │               │   │   └── EmployeeDAOTest.java
-            │               │   ├── financialreports/
-            │               │   │   └── FinancialReportDAOTest.java
-            │               │   ├── gardening/
-            │               │   │   ├── GardeningSessionDAOTest.java
-            │               │   │   └── GardeningSessionEmployeeDAOTest.java
-            │               │   ├── history/
-            │               │   │   └── IncomeDAOTest.java
-            │               │   ├── injury/
-            │               │   │   └── InjuryDAOTest.java
-            │               │   ├── interview/
-            │               │   │   ├── InterviewBookingDAOTest.java
-            │               │   │   └── InterviewDAOTest.java
-            │               │   ├── log/
-            │               │   │   └── SystemLogDAOTest.java
-            │               │   ├── market/
-            │               │   │   ├── ListingDAOTest.java
-            │               │   │   └── MarketDAOTest.java
-            │               │   ├── matches/
-            │               │   │   └── MatchPriceDAOTest.java
-            │               │   ├── news/
-            │               │   │   └── NewsDAOTest.java
-            │               │   ├── reservation/
-            │               │   │   └── ReservationDAOsTest.java
-            │               │   ├── seasonpass/
-            │               │   │   └── SeasonPassDAOTest.java
-            │               │   ├── shareholder/
-            │               │   │   └── ShareholderDAOsTest.java
-            │               │   ├── slots/
-            │               │   │   └── InterviewSlotDAOTest.java
-            │               │   ├── store/
-            │               │   │   ├── MerchandiseDAOTest.java
-            │               │   │   └── MerchandiseSaleDAOTest.java
-            │               │   ├── team/
-            │               │   │   └── TeamDAOsTest.java
-            │               │   └── ticket/
-            │               │       ├── MatchDAOTest.java
-            │               │       └── MatchTicketDAOTest.java
-            │               └── model/
-            │                   ├── campaign/
-            │                   │   ├── CampaignPurchaseLimitTest.java
-            │                   │   └── ShareholderRegistrationTest.java
-            │                   ├── employee/
-            │                   │   └── EmployeeTest.java
-            │                   ├── gardening/
-            │                   │   └── GardeningSessionTest.java
-            │                   ├── history/
-            │                   │   └── SalesHistoryTest.java
-            │                   ├── injury/
-            │                   │   └── InjuryTest.java
-            │                   ├── interview/
-            │                   │   └── AvailableSlotRecordTest.java
-            │                   ├── market/
-            │                   │   ├── MarketFilterTest.java
-            │                   │   ├── MarketTestData.java
-            │                   │   ├── ShareCartTest.java
-            │                   │   └── ShareListingTest.java
-            │                   ├── matches/
-            │                   │   └── MatchCSVTest.java
-            │                   ├── news/
-            │                   │   └── NewsArticleTest.java
-            │                   ├── reservation/
-            │                   │   ├── CardValidatorTest.java
-            │                   │   └── DayAvailabilityTest.java
-            │                   ├── schedule/
-            │                   │   ├── DayScheduleTest.java
-            │                   │   ├── WeeklyShiftTest.java
-            │                   │   └── WorkScheduleTest.java
-            │                   ├── seasonpass/
-            │                   │   ├── SeasonDateUtilsTest.java
-            │                   │   └── SeasonPassTest.java
-            │                   ├── shareholder/
-            │                   │   ├── MarketPriceGeneratorTest.java
-            │                   │   ├── ShareHoldingTest.java
-            │                   │   └── SharesWalletTest.java
-            │                   ├── slots/
-            │                   │   ├── InterviewSlotRecordTest.java
-            │                   │   └── TeamActivityRecordTest.java
-            │                   ├── store/
-            │                   │   └── CartTest.java
-            │                   ├── team/
-            │                   │   ├── NewTeamTest.java
-            │                   │   └── TeamRulesTest.java
-            │                   ├── ticket/
-            │                   │   ├── HomeMatchTest.java
-            │                   │   └── MatchTicketTest.java
-            │                   └── training/
-            │                       └── TrainingSessionTest.java
-            └── resources/
-                └── db/
-                    └── config.properties
-
+adrigarcias-ips2026-pli11-ing/
+├── README.md
+├── pom.xml
+├── documentation/
+└── src/
+    ├── main/
+    │   ├── java/com/ips2026/pl11/
+    │   │   ├── App.java
+    │   │   ├── controller/
+    │   │   │   ├── campaign/
+    │   │   │   ├── employee/
+    │   │   │   ├── gardening/
+    │   │   │   ├── history/
+    │   │   │   ├── injury/
+    │   │   │   ├── interview/
+    │   │   │   ├── log/
+    │   │   │   ├── market/
+    │   │   │   ├── matches/
+    │   │   │   ├── news/
+    │   │   │   ├── reservation/
+    │   │   │   ├── schedule/
+    │   │   │   ├── seasonpass/
+    │   │   │   ├── shareholder/
+    │   │   │   ├── slots/
+    │   │   │   ├── store/
+    │   │   │   ├── team/
+    │   │   │   ├── ticket/
+    │   │   │   └── training/
+    │   │   ├── data/
+    │   │   │   ├── ConexionBD.java
+    │   │   │   ├── campaign/
+    │   │   │   ├── employee/
+    │   │   │   ├── financialreports/
+    │   │   │   ├── gardening/
+    │   │   │   ├── history/
+    │   │   │   ├── injury/
+    │   │   │   ├── interview/
+    │   │   │   ├── log/
+    │   │   │   ├── market/
+    │   │   │   ├── matches/
+    │   │   │   ├── news/
+    │   │   │   ├── reservation/
+    │   │   │   ├── schedule/
+    │   │   │   ├── seasonpass/
+    │   │   │   ├── shareholder/
+    │   │   │   ├── slots/
+    │   │   │   ├── store/
+    │   │   │   ├── team/
+    │   │   │   ├── ticket/
+    │   │   │   └── training/
+    │   │   ├── model/
+    │   │   │   ├── campaign/
+    │   │   │   ├── employee/
+    │   │   │   ├── gardening/
+    │   │   │   ├── history/
+    │   │   │   ├── injury/
+    │   │   │   ├── interview/
+    │   │   │   ├── log/
+    │   │   │   ├── market/
+    │   │   │   ├── matches/
+    │   │   │   ├── news/
+    │   │   │   ├── reservation/
+    │   │   │   ├── schedule/
+    │   │   │   ├── seasonpass/
+    │   │   │   ├── shareholder/
+    │   │   │   ├── slots/
+    │   │   │   ├── store/
+    │   │   │   ├── team/
+    │   │   │   ├── ticket/
+    │   │   │   └── training/
+    │   │   ├── service/
+    │   │   │   ├── email/
+    │   │   │   ├── login/
+    │   │   │   ├── matches/
+    │   │   │   └── pdf/
+    │   │   └── view/
+    │   │       ├── campaign/
+    │   │       ├── common/
+    │   │       ├── doctor/
+    │   │       ├── employee/
+    │   │       ├── financialreports/
+    │   │       ├── gardening/
+    │   │       │   ├── gardener/
+    │   │       │   └── manager/
+    │   │       ├── history/
+    │   │       ├── interview/
+    │   │       ├── log/
+    │   │       ├── market/
+    │   │       ├── matches/
+    │   │       ├── menu/
+    │   │       │   └── mainmenus/
+    │   │       ├── news/
+    │   │       ├── reservation/
+    │   │       ├── sale/
+    │   │       ├── schedule/
+    │   │       ├── seasonpass/
+    │   │       ├── shareholder/
+    │   │       ├── slots/
+    │   │       ├── store/
+    │   │       ├── team/
+    │   │       ├── ticket/
+    │   │       └── training/
+    │   └── resources/db/
+    └── test/
+        ├── java/com/ips2026/pl11/
+        │   ├── AppTest.java
+        │   ├── controller/
+        │   ├── data/
+        │   └── model/
+        └── resources/db/
 
 ```
 

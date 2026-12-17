@@ -164,10 +164,10 @@ java -jar target/IPS2026-PL11-ING.jar
 File -> Open...
 
 # 2. Esperar a que Maven importe el proyecto y descargue dependencias
-# (IntelliJ lo detecta automáticamente por pom.xml)
+(IntelliJ lo detecta automáticamente por pom.xml)
 
 # 3. Ejecutar la aplicación desde el punto de entrada
-# Abrir src/main/java/com/ips2026/pl11/App.java y pulsar ▶ en main
+Abrir src/main/java/com/ips2026/pl11/App.java y pulsar ▶ en main
 ```
 
 #### Opción C: Desde Eclipse
@@ -177,9 +177,9 @@ File -> Open...
 File -> Import... -> Maven -> Existing Maven Projects
 
 # 2. Seleccionar la carpeta raíz del proyecto y pulsar Finish
-# (Eclipse descargará las dependencias automáticamente)
+(Eclipse descargará las dependencias automáticamente)
 
 # 3. Ejecutar la aplicación
-# Clic derecho en App.java -> Run As -> Java Application
+Clic derecho en App.java -> Run As -> Java Application
 
 ```

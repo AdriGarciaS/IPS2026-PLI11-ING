@@ -1,4 +1,4 @@
-# 🚜 Ipswich Town F.C. — Management System
+# 🚜 Ipswich Town F.C. - Management System
 
 > *"Official Management & Operations Platform for Ipswich Town F.C."*
 
@@ -87,118 +87,27 @@ Proyecto desarrollado para la asignatura Ingeniería del Proceso Software del Gr
 El proyecto está diseñado bajo un estricto patrón **MVC (Modelo-Vista-Controlador)**:
 
 ```text
-Directory structure:
+## Project Structure
 adrigarcias-ips2026-pli11-ing/
-├── README.md
-├── pom.xml
-├── documentation/
+├── README.md                    # Project overview and setup instructions
+├── pom.xml                      # Maven dependencies and build configuration
+├── documentation/               # Project documentation and deliverables
 └── src/
     ├── main/
     │   ├── java/com/ips2026/pl11/
-    │   │   ├── App.java
-    │   │   ├── controller/
-    │   │   │   ├── campaign/
-    │   │   │   ├── employee/
-    │   │   │   ├── gardening/
-    │   │   │   ├── history/
-    │   │   │   ├── injury/
-    │   │   │   ├── interview/
-    │   │   │   ├── log/
-    │   │   │   ├── market/
-    │   │   │   ├── matches/
-    │   │   │   ├── news/
-    │   │   │   ├── reservation/
-    │   │   │   ├── schedule/
-    │   │   │   ├── seasonpass/
-    │   │   │   ├── shareholder/
-    │   │   │   ├── slots/
-    │   │   │   ├── store/
-    │   │   │   ├── team/
-    │   │   │   ├── ticket/
-    │   │   │   └── training/
-    │   │   ├── data/
-    │   │   │   ├── ConexionBD.java
-    │   │   │   ├── campaign/
-    │   │   │   ├── employee/
-    │   │   │   ├── financialreports/
-    │   │   │   ├── gardening/
-    │   │   │   ├── history/
-    │   │   │   ├── injury/
-    │   │   │   ├── interview/
-    │   │   │   ├── log/
-    │   │   │   ├── market/
-    │   │   │   ├── matches/
-    │   │   │   ├── news/
-    │   │   │   ├── reservation/
-    │   │   │   ├── schedule/
-    │   │   │   ├── seasonpass/
-    │   │   │   ├── shareholder/
-    │   │   │   ├── slots/
-    │   │   │   ├── store/
-    │   │   │   ├── team/
-    │   │   │   ├── ticket/
-    │   │   │   └── training/
-    │   │   ├── model/
-    │   │   │   ├── campaign/
-    │   │   │   ├── employee/
-    │   │   │   ├── gardening/
-    │   │   │   ├── history/
-    │   │   │   ├── injury/
-    │   │   │   ├── interview/
-    │   │   │   ├── log/
-    │   │   │   ├── market/
-    │   │   │   ├── matches/
-    │   │   │   ├── news/
-    │   │   │   ├── reservation/
-    │   │   │   ├── schedule/
-    │   │   │   ├── seasonpass/
-    │   │   │   ├── shareholder/
-    │   │   │   ├── slots/
-    │   │   │   ├── store/
-    │   │   │   ├── team/
-    │   │   │   ├── ticket/
-    │   │   │   └── training/
-    │   │   ├── service/
-    │   │   │   ├── email/
-    │   │   │   ├── login/
-    │   │   │   ├── matches/
-    │   │   │   └── pdf/
-    │   │   └── view/
-    │   │       ├── campaign/
-    │   │       ├── common/
-    │   │       ├── doctor/
-    │   │       ├── employee/
-    │   │       ├── financialreports/
-    │   │       ├── gardening/
-    │   │       │   ├── gardener/
-    │   │       │   └── manager/
-    │   │       ├── history/
-    │   │       ├── interview/
-    │   │       ├── log/
-    │   │       ├── market/
-    │   │       ├── matches/
-    │   │       ├── menu/
-    │   │       │   └── mainmenus/
-    │   │       ├── news/
-    │   │       ├── reservation/
-    │   │       ├── sale/
-    │   │       ├── schedule/
-    │   │       ├── seasonpass/
-    │   │       ├── shareholder/
-    │   │       ├── slots/
-    │   │       ├── store/
-    │   │       ├── team/
-    │   │       ├── ticket/
-    │   │       └── training/
-    │   └── resources/db/
+    │   │   ├── App.java       # Application entry point
+    │   │   ├── controller/    # User story flow and action handling
+    │   │   ├── data/          # DAO classes and SQLite connection
+    │   │   ├── model/         # Domain entities and business rules
+    │   │   ├── service/       # Utilities (PDF, email, auth, imports)
+    │   │   └── view/          # Swing windows, menus, and dialogs
+    │   └── resources/db/      # SQL scripts to initialize SQLite
     └── test/
         ├── java/com/ips2026/pl11/
-        │   ├── AppTest.java
-        │   ├── controller/
-        │   ├── data/
-        │   └── model/
-        └── resources/db/
-
+        │   ├── controller/    # Controller unit/integration tests
+        │   ├── data/          # DAO and database tests
+        │   └── model/         # Domain logic tests
+        └── resources/db/      # Test database scripts
 ```
 
 ---
